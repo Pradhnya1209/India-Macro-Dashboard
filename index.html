@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Macroeconomic Dashboard</title>
+    <meta name="description" content="Live India macroeconomic dashboard tracking GDP, CPI, USD/INR, Nifty 50, and 16 more key indicators with daily auto-updates.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-left">
+            <div class="logo-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                </svg>
+            </div>
+            <div>
+                <h1 class="header-title">India Macro Dashboard</h1>
+                <p class="header-subtitle">Real-time macroeconomic pulse</p>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="update-badge" id="updateBadge">
+                <span class="pulse-dot"></span>
+                <span id="lastUpdated">Loading...</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-section="all">All</button>
+        <button class="nav-tab" data-section="growth">Growth</button>
+        <button class="nav-tab" data-section="inflation">Inflation</button>
+        <button class="nav-tab" data-section="rates">Rates</button>
+        <button class="nav-tab" data-section="external">External</button>
+        <button class="nav-tab" data-section="liquidity">Liquidity</button>
+        <button class="nav-tab" data-section="markets">Markets</button>
+        <button class="nav-tab" data-section="risk">Risk</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main" id="mainContent">
+
+        <!-- KEY SCORECARDS ROW -->
+        <section class="scorecards-row" id="scorecardsRow">
+            <!-- Populated by JS -->
+        </section>
+
+        <!-- GROWTH SECTION -->
+        <section class="section" data-category="growth" id="sectionGrowth">
+            <div class="section-header">
+                <h2 class="section-title"><span class="section-icon">📈</span> Growth</h2>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" id="card-gdp_growth">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">GDP Growth Rate</h3><p class="chart-meta">Quarterly · % YoY · MOSPI</p></div>
+                        <div class="chart-value" id="val-gdp_growth"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-gdp_growth"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-pmi_manufacturing">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">PMI Manufacturing</h3><p class="chart-meta">Monthly · Index · S&P Global</p></div>
+                        <div class="chart-value" id="val-pmi_manufacturing"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-pmi_manufacturing"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-pmi_services">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">PMI Services</h3><p class="chart-meta">Monthly · Index · S&P Global</p></div>
+                        <div class="chart-value" id="val-pmi_services"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-pmi_services"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-credit_growth">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Credit Growth</h3><p class="chart-meta">Monthly · % YoY · RBI</p></div>
+                        <div class="chart-value" id="val-credit_growth"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-credit_growth"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-gst_collections">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">GST Collections</h3><p class="chart-meta">Monthly · ₹ Lakh Crore · PIB</p></div>
+                        <div class="chart-value" id="val-gst_collections"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-gst_collections"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFLATION SECTION -->
+        <section class="section" data-category="inflation" id="sectionInflation">
+            <div class="section-header">
+                <h2 class="section-title"><span class="section-icon">🔥</span> Inflation</h2>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" id="card-cpi_inflation">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">CPI Inflation</h3><p class="chart-meta">Monthly · % YoY · MOSPI</p></div>
+                        <div class="chart-value" id="val-cpi_inflation"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-cpi_inflation"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-core_inflation">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Core Inflation</h3><p class="chart-meta">Monthly · % YoY · Derived</p></div>
+                        <div class="chart-value" id="val-core_inflation"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-core_inflation"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RATES SECTION -->
+        <section class="section" data-category="rates" id="sectionRates">
+            <div class="section-header">
+                <h2 class="section-title"><span class="section-icon">🏦</span> Rates</h2>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" id="card-repo_rate">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Repo Rate</h3><p class="chart-meta">As Changed · % · RBI</p></div>
+                        <div class="chart-value" id="val-repo_rate"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-repo_rate"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-bond_yield_10y">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">10-Year Govt Bond Yield</h3><p class="chart-meta">Daily · % · RBI</p></div>
+                        <div class="chart-value" id="val-bond_yield_10y"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-bond_yield_10y"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-yield_curve_spread">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Yield Curve Spread</h3><p class="chart-meta">Daily · bps · Derived</p></div>
+                        <div class="chart-value" id="val-yield_curve_spread"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-yield_curve_spread"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXTERNAL SECTOR -->
+        <section class="section" data-category="external" id="sectionExternal">
+            <div class="section-header">
+                <h2 class="section-title"><span class="section-icon">🌍</span> External Sector</h2>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" id="card-usd_inr">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">USD/INR Exchange Rate</h3><p class="chart-meta">Daily · ₹ · RBI</p></div>
+                        <div class="chart-value" id="val-usd_inr"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-usd_inr"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-brent_crude">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Brent Crude Oil</h3><p class="chart-meta">Daily · USD/bbl · Yahoo Finance</p></div>
+                        <div class="chart-value" id="val-brent_crude"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-brent_crude"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-forex_reserves">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Forex Reserves</h3><p class="chart-meta">Weekly · USD Bn · RBI</p></div>
+                        <div class="chart-value" id="val-forex_reserves"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-forex_reserves"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-current_account">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Current Account Deficit</h3><p class="chart-meta">Quarterly · % of GDP · RBI</p></div>
+                        <div class="chart-value" id="val-current_account"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-current_account"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LIQUIDITY SECTION -->
+        <section class="section" data-category="liquidity" id="sectionLiquidity">
+            <div class="section-header">
+                <h2 class="section-title"><span class="section-icon">💧</span> Liquidity</h2>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" id="card-banking_liquidity">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Banking System Liquidity</h3><p class="chart-meta">Daily · ₹ Lakh Cr · RBI</p></div>
+                        <div class="chart-value" id="val-banking_liquidity"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-banking_liquidity"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-fii_fpi_flows">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">FII/FPI Net Flows</h3><p class="chart-meta">Monthly · ₹ Crore · NSDL</p></div>
+                        <div class="chart-value" id="val-fii_fpi_flows"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-fii_fpi_flows"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARKET INDICATORS -->
+        <section class="section" data-category="markets" id="sectionMarkets">
+            <div class="section-header">
+                <h2 class="section-title"><span class="section-icon">📊</span> Market Indicators</h2>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" id="card-nifty_50">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Nifty 50</h3><p class="chart-meta">Daily · Index · NSE</p></div>
+                        <div class="chart-value" id="val-nifty_50"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-nifty_50"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-nifty_midcap">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Nifty Midcap 100</h3><p class="chart-meta">Daily · Index · NSE</p></div>
+                        <div class="chart-value" id="val-nifty_midcap"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-nifty_midcap"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-sector_performance">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Sector Performance (MTD)</h3><p class="chart-meta">Daily · % Change · NSE</p></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-sector_performance"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINANCIAL SYSTEM RISK -->
+        <section class="section" data-category="risk" id="sectionRisk">
+            <div class="section-header">
+                <h2 class="section-title"><span class="section-icon">⚠️</span> Financial System Risk</h2>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-card" id="card-npa_ratio">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Gross NPA Ratio</h3><p class="chart-meta">Semi-Annual · % · RBI FSR</p></div>
+                        <div class="chart-value" id="val-npa_ratio"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-npa_ratio"></canvas></div>
+                </div>
+                <div class="chart-card" id="card-credit_spread">
+                    <div class="chart-card-header">
+                        <div><h3 class="chart-title">Credit Spread (AAA - Govt)</h3><p class="chart-meta">Monthly · bps · Derived</p></div>
+                        <div class="chart-value" id="val-credit_spread"></div>
+                    </div>
+                    <div class="chart-container"><canvas id="chart-credit_spread"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Data sourced from RBI, MOSPI, NSE, Yahoo Finance, FRED &amp; S&P Global. Dashboard auto-updates daily.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
